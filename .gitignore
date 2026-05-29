@@ -1,0 +1,16 @@
+# limi-connect
+
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+logs/
+workspaces/
+limi-connect
+limictl
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store

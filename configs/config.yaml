@@ -1,0 +1,111 @@
+---
+# Platform: feishu | slack | dingtalk | telegram
+platform: feishu
+
+server:
+  port: "8080"
+  workspace_dir: "./workspaces"
+  tls_cert: ""    # optional: path to TLS certificate for mgmt API
+  tls_key: ""     # optional: path to TLS private key for mgmt API
+
+database:
+  dsn: "file:./limi.db?_journal=WAL&_busy_timeout=5000"
+
+feishu:
+  app_id: "cli_xxxxxxxxxx"
+  app_secret: "xxxxxxxxxxxxxxxx"
+  encrypt_key: ""
+  webhook_url: ""
+  ws_url: ""
+  mode: ""        # webhook | websocket | auto (default auto)
+
+slack:
+  bot_token: ""
+  signing_secret: ""
+
+dingtalk:
+  app_key: ""
+  app_secret: ""
+  robot_code: ""
+
+discord:
+  token: ""       # Discord Bot token
+
+wecom:
+  corp_id: ""         # WeChat Work CorpID
+  corp_secret: ""     # WeChat Work CorpSecret
+  agent_id: ""        # WeChat Work AgentID
+  token: ""           # Optional: for URL verification in receive-message mode
+  encoding_aes_key: "" # Optional: for message encryption
+
+telegram:
+  token: ""
+  webhook_url: ""   # optional: if empty, use polling
+  tls_cert: ""    # optional: for webhook HTTPS
+  tls_key: ""     # optional: for webhook HTTPS
+
+webhook:
+  enabled: false
+  port: "9090"
+  token: ""
+
+management:
+  enabled: true
+  port: "9091"
+  token: ""         # IMPORTANT: set a strong token in production
+
+log:
+  dir: "./logs"
+  max_size_mb: 100
+  max_backups: 5
+  format: "text"    # text or json
+  level: "info"     # debug, info, warn, error
+
+# Session command queue max depth (default 5)
+queue_depth: 5
+
+# Per-user rate limiting (default 10 rps, burst 30)
+rate_limit_rps: 10
+rate_limit_burst: 30
+
+# Auto-send generated files to IM platforms
+attachment_send: true
+
+# Minutes of inactivity before auto-resetting a session (default 30)
+reset_on_idle_mins: 30
+
+# Agent idle timeout: max minutes between agent outputs before considering stuck (default 120, 0=disable)
+idle_timeout_mins: 120
+
+# Global API providers (referenced by projects)
+providers: []
+# providers:
+#   - name: anthropic
+#     api_key: "${ANTHROPIC_API_KEY}"
+#     base_url: ""
+#     model: "claude-sonnet-4-20250514"
+#     agent_types: ["claudecode"]
+
+# Display settings for intermediate output
+# display:
+#   mode: "full"          # full | compact | quiet
+#   thinking_messages: true
+#   thinking_max_len: 300
+#   tool_messages: true
+#   tool_max_len: 500
+
+# Lifecycle hooks
+hooks: []
+# hooks:
+#   - on: message
+#     action: exec
+#     command: echo received
+
+# Projects define isolated workspaces
+projects: []
+# projects:
+#   - name: default
+#     workspace_dir: "./workspaces/default"
+#     admin_from: ""
+#     reset_on_idle_mins: 30
+#     run_as_user: ""

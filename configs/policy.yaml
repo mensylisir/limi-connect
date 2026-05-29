@@ -1,0 +1,58 @@
+---
+# L1 命令拦截规则
+# 匹配前会做标准化：全转小写、多空格合并为单空格
+commands:
+  - pattern: "^git\\s+push"
+    description: "推送代码到远程仓库"
+    action: block
+    requires_approval: true
+
+  - pattern: "^git\\s+force"
+    description: "强制推送"
+    action: block
+    requires_approval: true
+
+  - pattern: "^rm\\s+-rf"
+    description: "递归强制删除"
+    action: block
+    requires_approval: true
+
+  - pattern: "^rm\\s+.+/"
+    description: "删除目录"
+    action: block
+    requires_approval: true
+
+  - pattern: "^deploy"
+    description: "部署操作"
+    action: block
+    requires_approval: true
+
+  - pattern: "^docker\\s+rm"
+    description: "删除 Docker 容器"
+    action: block
+    requires_approval: true
+
+  - pattern: ">\\s*/"
+    description: "重定向覆盖系统文件"
+    action: block
+    requires_approval: true
+
+  - pattern: "sudo"
+    description: "提权命令"
+    action: audit
+    requires_approval: false
+
+# 路径逃逸检查
+path_sandbox:
+  enabled: true
+  forbidden_prefixes:
+    - ".."
+    - "/etc"
+    - "/usr"
+    - "/bin"
+    - "/sbin"
+    - "/lib"
+    - "/lib64"
+    - "/proc"
+    - "/sys"
+    - "/dev"

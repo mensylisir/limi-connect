@@ -1,0 +1,90 @@
+---
+# Agent 交互特征库
+# 用于匹配 Agent 输出中的审批/错误/询问模式
+
+agents:
+  claude:
+    name: "Claude Code"
+    exec_bin: "claude"
+    exec_args: ["--dangerously-skip-permissions"]
+    approval_patterns:
+      - "would you like me to"
+      - "shall i (proceed|continue|go ahead)"
+      - "do you want me to"
+      - "i can (run|execute|perform|delete|push|deploy)"
+      - "ready to"
+      - "confirm.*(delet|remov|eras)"
+      - "run.*git push"
+      - "run.*rm -rf"
+      - "run.*deploy"
+    error_patterns:
+      - "error:"
+      - "fatal:"
+      - "permission denied"
+      - "command not found"
+    prompt_patterns:
+      - ">>> "
+      - "? "
+
+  gemini:
+    name: "Gemini CLI"
+    exec_bin: "gemini"
+    exec_args: []
+    approval_patterns:
+      - "would you like me to"
+      - "should i"
+      - "do you want me to"
+      - "i can.*for you"
+    error_patterns:
+      - "error:"
+      - "failed to"
+    prompt_patterns:
+      - "$ "
+      - "> "
+
+  codex:
+    name: "OpenAI Codex"
+    exec_bin: "codex"
+    exec_args: []
+    approval_patterns:
+      - "would you like me to"
+      - "shall i"
+      - "do you want me to"
+      - "run.*git push"
+      - "run.*rm -rf"
+    error_patterns:
+      - "error:"
+      - "failed to"
+      - "permission denied"
+    prompt_patterns:
+      - "> "
+      - "$ "
+
+  cursor:
+    name: "Cursor Agent"
+    exec_bin: "cursor"
+    exec_args: ["agent"]
+    approval_patterns:
+      - "would you like me to"
+      - "shall i"
+      - "do you want me to"
+    error_patterns:
+      - "error:"
+      - "failed to"
+      - "permission denied"
+    prompt_patterns:
+      - "> "
+      - "$ "
+
+  shell:
+    name: "Raw Shell"
+    exec_bin: "/bin/bash"
+    exec_args: ["--login"]
+    approval_patterns: []
+    error_patterns:
+      - "error:"
+      - "command not found"
+    prompt_patterns:
+      - "$ "
+      - "# "
+
